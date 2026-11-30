@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
 
-// The AgentKarma SDK never serializes `chain` onto the request URL (it keys by
-// composite (chain,address) server-side), so a mocked-fetch test cannot observe
-// it. To actually pin chain="celo", spy on the SDK client the service builds.
+// Spy on the AgentKarma client to assert the in-process `{ chain: "celo" }`
+// argument. The request URL, including `&chain=celo`, is covered by
+// agentkarma.service.test.ts against the real client.
 const { getKarmaSpy, getCeloAgentSpy } = vi.hoisted(() => ({
   getKarmaSpy: vi.fn(async () => ({ address: "0x", face: "both", autonomy: {} })),
   getCeloAgentSpy: vi.fn(async () => ({ chain: "celo", agentId: 1, owner: "0x" })),

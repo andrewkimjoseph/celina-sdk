@@ -1,6 +1,6 @@
 {
   "name": "@cnvlabskoxyz/celina-sdk",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Celina SDK — Celo mainnet reads, unsigned transaction preparation, and ERC-4337 createAAClient for sponsored UserOps.",
   "type": "module",
   "sideEffects": false,
@@ -109,7 +109,7 @@
   },
   "homepage": "https://andrewkimjoseph.gitbook.io/celina-sdk",
   "dependencies": {
-    "@agentkarma/sdk": "^0.2.4",
+    "@agentkarma/sdk": "^0.2.6",
     "@celo/attribution-tags": "^0.3.0",
     "@goodsdks/citizen-sdk": "^1.0.0",
     "@mento-protocol/mento-sdk": "^3.2.8",
