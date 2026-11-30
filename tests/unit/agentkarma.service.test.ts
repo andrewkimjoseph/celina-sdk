@@ -78,7 +78,7 @@ describe("AgentKarmaService", () => {
 
     expect(calls).toHaveLength(1);
     expect(calls[0]).toBe(
-      `https://agentkarma.io/api/v2/score/${CELO_WALLET}?face=both`,
+      `https://agentkarma.io/api/v2/score/${CELO_WALLET}?face=both&chain=celo`,
     );
     expect(snap.address).toBe(CELO_WALLET);
     expect(snap.provider?.score).toBe(50);
@@ -95,7 +95,7 @@ describe("AgentKarmaService", () => {
     await ak.getKarma(CELO_WALLET, { face: "provider" });
 
     expect(calls[0]).toBe(
-      `https://staging.agentkarma.io/api/v2/score/${CELO_WALLET}?face=provider`,
+      `https://staging.agentkarma.io/api/v2/score/${CELO_WALLET}?face=provider&chain=celo`,
     );
     expect(ak.baseUrl).toBe("https://staging.agentkarma.io");
   });
@@ -168,7 +168,7 @@ describe("AgentKarmaService", () => {
     })) as { address: string };
 
     expect(calls[0]).toBe(
-      `https://agentkarma.io/api/v2/score/${CELO_WALLET}?face=both`,
+      `https://agentkarma.io/api/v2/score/${CELO_WALLET}?face=both&chain=celo`,
     );
     expect(snap.address).toBe(CELO_WALLET);
   });
