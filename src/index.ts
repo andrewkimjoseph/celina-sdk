@@ -12,6 +12,10 @@ import {
   AgentKarmaService,
   type AgentKarmaServiceConfig,
 } from "./services/agentkarma.service.js";
+import {
+  AltanaService,
+  type AltanaServiceConfig,
+} from "./services/altana.service.js";
 import { AaveService } from "./services/aave.service.js";
 import { BlockchainService } from "./services/blockchain.service.js";
 import { ContractService } from "./services/contract.service.js";
@@ -36,6 +40,11 @@ export type CelinaClientOptions = Partial<SdkConfig> & {
    * Omit to read from https://agentkarma.io with SDK defaults.
    */
   agentKarma?: AgentKarmaServiceConfig;
+  /**
+   * Optional Altana (@altananetwork/sdk) adapter config (ERC-8021 app code).
+   * Omit to tag Altana-routed transactions `altana,celina` by default.
+   */
+  altana?: AltanaServiceConfig;
 };
 
 /** Domain services for Celo mainnet reads and unsigned transaction preparation. */
@@ -76,6 +85,15 @@ export interface CelinaClient {
    * local trust-policy checks. Never routes, signs, or holds custody.
    */
   agentKarma: AgentKarmaService;
+  /**
+   * Altana (@altananetwork/sdk) read-only adapter, Celo mainnet only:
+   * smart-account balances/holdings, relay fee currencies, on-chain
+   * session-key verification, and ERC-8004 agent identity reads. Writes
+   * (execute, grantSession, revokeSession, registerAgentIdentity,
+   * fetchWithX402) are a `ToolRuntimeExecutors.altana` concern, not this
+   * service — see `src/tools/domains/altana.ts`.
+   */
+  altana: AltanaService;
 }
 
 /**
@@ -117,6 +135,7 @@ export function createCelinaClient(opts?: CelinaClientOptions): CelinaClient {
     // Optional ecosystem adapter. Not analytics-wrapped: AgentKarma is an
     // external reputation service, not a Celo on-chain read Celina tracks.
     agentKarma: new AgentKarmaService(opts?.agentKarma),
+    altana: wrap("altana", new AltanaService(clientFactory, opts?.altana)),
   };
 }
 
@@ -253,3 +272,25 @@ export type {
   /** Explainable allow/deny trust decision. */
   TrustDecision,
 } from "./services/agentkarma.service.js";
+/** Read-only Altana (@altananetwork/sdk) adapter for Celo smart-account wallets. */
+export { AltanaService } from "./services/altana.service.js";
+export type {
+  /** Config for the Altana adapter (ERC-8021 app code). */
+  AltanaServiceConfig,
+  AltanaBalancesResult,
+  AltanaHoldingsResult,
+  AltanaFeeCurrenciesResult,
+  AltanaAccountKey,
+  GetAltanaBalancesOptions,
+  GetAltanaHoldingsOptions,
+  AltanaActiveKeys,
+  VerifyAltanaSessionResult,
+  AltanaAgentIdentity,
+} from "./services/altana.service.js";
+export {
+  ALTANA_CELO,
+  ERC8004_ADDRESSES as ALTANA_ERC8004_ADDRESSES,
+  erc8004Registry as altanaErc8004Registry,
+  DEFAULT_ALTANA_APP_CODE,
+  resolveAltanaAppCode,
+} from "./config/altana.js";
