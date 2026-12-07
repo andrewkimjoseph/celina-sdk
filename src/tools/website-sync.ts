@@ -44,6 +44,7 @@ export const HOSTED_MCP_FILTER: FilterToolsOptions = {
   surface: "mcp",
   serverKeyToolsEnabled: false,
   selfSessionToolsEnabled: false,
+  altanaSessionToolsEnabled: false,
   estimateToolsEnabled: false,
 };
 

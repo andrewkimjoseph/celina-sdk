@@ -51,6 +51,11 @@
       "types": "./build/browser/gooddollar-reserve.d.ts",
       "import": "./build/browser/gooddollar-reserve.js",
       "default": "./build/browser/gooddollar-reserve.js"
+    },
+    "./x402-merchant": {
+      "types": "./build/browser/altana-x402-merchant.d.ts",
+      "import": "./build/browser/altana-x402-merchant.js",
+      "default": "./build/browser/altana-x402-merchant.js"
     }
   },
   "files": [
@@ -110,6 +115,8 @@
   "homepage": "https://andrewkimjoseph.gitbook.io/celina-sdk",
   "dependencies": {
     "@agentkarma/sdk": "^0.2.6",
+    "@altananetwork/sdk": "^1.2.0",
+    "@altananetwork/x402-server": "^0.4.0",
     "@celo/attribution-tags": "^0.3.0",
     "@goodsdks/citizen-sdk": "^1.0.0",
     "@mento-protocol/mento-sdk": "^3.2.8",
@@ -124,10 +131,10 @@
     "zod": "^3.24.3"
   },
   "devDependencies": {
-    "esbuild": "^0.25.9",
     "@celo/devchain-anvil": "^17.0.7",
     "@types/node": "^22.0.0",
     "@viem/anvil": "^0.0.10",
+    "esbuild": "^0.25.9",
     "typedoc": "^0.28.19",
     "typedoc-plugin-markdown": "^4.11.0",
     "typescript": "^5.8.2",

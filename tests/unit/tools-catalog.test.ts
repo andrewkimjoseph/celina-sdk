@@ -70,9 +70,10 @@ describe("tools catalog", () => {
     const hosted = getMcpToolNames({
       serverKeyToolsEnabled: false,
       selfSessionToolsEnabled: false,
+      altanaSessionToolsEnabled: false,
       estimateToolsEnabled: false,
     });
-    expect(hosted).toHaveLength(50);
+    expect(hosted).toHaveLength(55);
     expect(hosted).not.toContain("send_token");
     expect(hosted).not.toContain("get_wallet_address");
     expect(hosted).not.toContain("register_self_agent");
