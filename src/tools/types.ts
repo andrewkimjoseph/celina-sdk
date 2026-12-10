@@ -6,8 +6,7 @@ export type ToolFamily = "read" | "prepare" | "execute";
 export type ToolEnvRequirement =
   | "CELO_PRIVATE_KEY"
   | "SELF_AGENT_PRIVATE_KEY"
-  | "SELF_SESSION"
-  | "ALTANA_SESSION";
+  | "SELF_SESSION";
 
 export type WalletInput = {
   address?: string;
@@ -221,80 +220,6 @@ export type SelfExecutors = {
   authenticatedFetch: (args: Record<string, unknown>) => Promise<unknown>;
 };
 
-/** A single Altana relay call: `{ to, data?, value? }`, mirroring `@altananetwork/sdk`'s `Call`. */
-export type AltanaCall = {
-  to: `0x${string}`;
-  data?: `0x${string}`;
-  /** Decimal string, wei. */
-  value?: string;
-};
-
-/** One allowed-call rule for a granted session (AND semantics between the fields present). */
-export type AltanaCallPermission = {
-  to?: `0x${string}`;
-  signature?: string;
-};
-
-/** A per-token spend cap for a granted session. Omit `token` for the native CELO cap. */
-export type AltanaSpendPermission = {
-  /** Decimal string, in the token's smallest unit. */
-  limit: string;
-  period: "minute" | "hour" | "day" | "week" | "month" | "year";
-  token?: `0x${string}`;
-};
-
-/** Parameters for `grant_altana_session`, mirroring `GrantSessionOptions`. */
-export type AltanaGrantSessionParams = {
-  permissions: {
-    calls?: AltanaCallPermission[];
-    spend?: AltanaSpendPermission[];
-  };
-  /** Unix epoch seconds when the session expires. */
-  expiry: number;
-  feeToken?: `0x${string}` | `0x${string}`[];
-  /** Tokens the session may pay x402 requests in (approved in the same grant). */
-  x402Tokens?: `0x${string}`[];
-};
-
-/** Parts of an ERC-8004 identity record to write (all optional; Altana fills the rest). */
-export type AltanaAgentRecord = {
-  name?: string;
-  description?: string;
-  image?: string;
-  endpoint?: string;
-};
-
-/**
- * Everything an Altana write needs a signer for. This is an interface only —
- * same convention as `AaveExecutors` / `GovernanceWriteExecutors`: the
- * runtime (e.g. celina-mcp) sources `CELO_PRIVATE_KEY`, holds the granted
- * session (key + permissions), and calls `@altananetwork/sdk` itself.
- * celina-sdk never sees or stores a session's private key.
- */
-export type AltanaExecutors = {
-  /** Admin-signed `execute` via Altana's relay (requires `CELO_PRIVATE_KEY`). */
-  executeAdmin: (
-    calls: AltanaCall[],
-    opts?: { feeToken?: `0x${string}` | `0x${string}`[] },
-  ) => Promise<unknown>;
-  /** Grant a scoped session on the admin wallet (requires `CELO_PRIVATE_KEY`). */
-  grantSession: (params: AltanaGrantSessionParams) => Promise<unknown>;
-  /** Session-signed `execute` via Altana's relay (requires a stored session). */
-  executeSession: (
-    calls: AltanaCall[],
-    opts?: { feeToken?: `0x${string}` | `0x${string}`[] },
-  ) => Promise<unknown>;
-  /** Revoke the runtime's stored session on every chain that holds it. */
-  revokeSession: () => Promise<unknown>;
-  /** Two-phase ERC-8004 register + `setAgentURI` (requires `CELO_PRIVATE_KEY`). */
-  registerAgentIdentity: (record: AltanaAgentRecord) => Promise<unknown>;
-  /** `fetchWithX402` against a paid URL, signed with the stored session. */
-  payWithX402: (
-    url: string,
-    init?: { method?: string; body?: string },
-  ) => Promise<unknown>;
-};
-
 export type ToolRuntimeExecutors = {
   transaction?: TransactionExecutors;
   mentoFx?: MentoFxExecutors;
@@ -308,7 +233,6 @@ export type ToolRuntimeExecutors = {
   stakingWrite?: StakingWriteExecutors;
   accountWrite?: AccountWriteExecutors;
   self?: SelfExecutors;
-  altana?: AltanaExecutors;
 };
 
 export interface ToolRuntime {
@@ -354,8 +278,6 @@ export type FilterToolsOptions = {
   serverKeyToolsEnabled?: boolean;
   /** When false, omit Self registration session tools. Default true. */
   selfSessionToolsEnabled?: boolean;
-  /** When false, omit tools that require a granted Altana session. Default true. */
-  altanaSessionToolsEnabled?: boolean;
   /** When false, omit estimate_* gas simulation tools. Default true. */
   estimateToolsEnabled?: boolean;
 };
