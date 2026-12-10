@@ -1,6 +1,5 @@
 import { aaveToolDefinitions } from "./aave.js";
 import { agentKarmaToolDefinitions } from "./agentkarma.js";
-import { altanaToolDefinitions } from "./altana.js";
 import { blockchainToolDefinitions } from "./blockchain.js";
 import { browserToolDefinitions } from "./browser.js";
 import { contractToolDefinitions } from "./contract.js";
@@ -32,6 +31,5 @@ export const allDomainToolDefinitions = [
   ...contractToolDefinitions,
   ...selfToolDefinitions,
   ...agentKarmaToolDefinitions,
-  ...altanaToolDefinitions,
   ...browserToolDefinitions,
 ];

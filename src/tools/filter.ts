@@ -59,13 +59,6 @@ export function filterToolDefinitions(
       return false;
     }
 
-    if (
-      options.altanaSessionToolsEnabled === false &&
-      def.requiresEnv?.includes("ALTANA_SESSION")
-    ) {
-      return false;
-    }
-
     return true;
   });
 
