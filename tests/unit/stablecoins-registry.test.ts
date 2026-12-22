@@ -34,6 +34,28 @@ describe("STABLECOINS registry", () => {
     expect(findKnownToken("WETH")).toBeDefined();
   });
 
+  it("resolves XAUT0 by symbol, alias, and address with 6 decimals", () => {
+    const bySymbol = findKnownToken("XAUT0");
+    const byAlias = findKnownToken("XAUt0");
+    const byAddress = findKnownToken(
+      "0xaf37E8B6C9ED7f6318979f56Fc287d76c30847ff",
+    );
+
+    expect(bySymbol?.symbol).toBe("XAUT0");
+    expect(bySymbol?.decimals).toBe(6);
+    expect(bySymbol?.address).toBe(
+      "0xaf37E8B6C9ED7f6318979f56Fc287d76c30847ff",
+    );
+    expect(byAlias?.symbol).toBe("XAUT0");
+    expect(byAddress?.symbol).toBe("XAUT0");
+  });
+
+  it("excludes XAUT0 from stablecoin scans", () => {
+    const symbols = STABLECOINS.map((coin) => coin.symbol);
+    expect(symbols).not.toContain("XAUT0");
+    expect(findKnownToken("XAUT0")).toBeDefined();
+  });
+
   it("rejects explicit GoodDollar in resolveStablecoins", () => {
     expect(() => resolveStablecoins(["GoodDollar"])).toThrow(/No matching stablecoins/);
   });

@@ -204,7 +204,7 @@ export function optionalBoundedPositiveIntRange(min: number, max: number) {
 
 export const tokenSymbolSchema = z
   .string()
-  .describe("Celo mainnet token symbol (e.g. CELO, USDm, USDC, USDT, USAT)");
+  .describe("Celo mainnet token symbol (e.g. CELO, USDm, USDC, USDT, USAT, XAUT0)");
 
 export const ensNameSchema = z
   .string()
