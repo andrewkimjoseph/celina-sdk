@@ -249,6 +249,15 @@ export const KNOWN_TOKENS: KnownToken[] = [
     useCase: "UBI-focused token for financial inclusion",
     decimals: 18,
   },
+  {
+    symbol: "XAUT0",
+    aliases: ["XAUt0", "XAUT"],
+    address: "0xaf37E8B6C9ED7f6318979f56Fc287d76c30847ff",
+    issuer: "Tether",
+    useCase:
+      "Gold-pegged token (1 troy ounce) — omnichain (OFT) representation of Tether Gold (XAUT)",
+    decimals: 6,
+  },
 ];
 
 export type Stablecoin = KnownToken & {
@@ -258,7 +267,7 @@ export type Stablecoin = KnownToken & {
 };
 
 /** In KNOWN_TOKENS but not fiat-pegged stablecoins — use get_token_balance / domain tools. */
-const STABLECOIN_SCAN_EXCLUDED = new Set<string>(["GoodDollar", "WETH"]);
+const STABLECOIN_SCAN_EXCLUDED = new Set<string>(["GoodDollar", "WETH", "XAUT0"]);
 
 export const STABLECOINS = KNOWN_TOKENS.filter(
   (token): token is Stablecoin =>

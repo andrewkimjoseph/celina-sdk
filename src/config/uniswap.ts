@@ -61,6 +61,7 @@ export const UNISWAP_HUB_CURRENCIES: readonly `0x${string}`[] = [
   "0xD221812de1BD094f35587EE8E174B07B6167D9Af", // WETH
   "0x765de816845861e75a25fca122bb6898b8b1282a", // USDm
   "0x62B8B11039FcfE5aB0C56E502b1C372A3d2a9c7A", // GoodDollar (G$)
+  "0xaf37E8B6C9ED7f6318979f56Fc287d76c30847ff", // XAUT0 (Tether Gold)
 ];
 
 /** Uniswap v4 pool key (sorted currencies, fee tier, tick spacing, hooks). */

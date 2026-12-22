@@ -74,7 +74,7 @@ const flow = await celina.uniswap.prepareSwap(
 
 The SDK quotes v3 and v4 separately. A route is entirely one version. Mixed hops are not built.
 
-v4 pools come from the Celo v4 subgraph when it is available, otherwise from on-chain hub probing (`StateView`). v3 pools come only from on-chain hub probing of the v3 factory (`getPool` plus `liquidity`). There is no v3 subgraph, so v3 quotes only see pools between hub tokens (CELO, USDC, USDT, WETH, USDm, G$, and the other hub addresses in the SDK). A one-quote simulation budget of 16 paths is shared by both venues.
+v4 pools come from the Celo v4 subgraph when it is available, otherwise from on-chain hub probing (`StateView`). v3 pools come only from on-chain hub probing of the v3 factory (`getPool` plus `liquidity`). There is no v3 subgraph, so v3 quotes only see pools between hub tokens (CELO, USDC, USDT, WETH, USDm, G$, XAUT0, and the other hub addresses in the SDK). A one-quote simulation budget of 16 paths is shared by both venues.
 
 Each venue quotes single- and multi-hop paths (up to three pools) and keeps its own best output. The quote then keeps the higher of those two. `protocol` on the result is `uniswap_v3` or `uniswap_v4`.
 
